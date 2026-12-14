@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en" data-portrait="1">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>HERASCII — Portrait Compiled From Code</title>
+<meta name="description" content="Interactive generative code-rain and ASCII portrait art. Watch three curated portraits compile character by character from live JavaScript, zoom into readable source code, or expand to full screen.">
+<meta name="keywords" content="ASCII art, generative art, code portrait, matrix code rain, creative coding, HTML5 canvas, HERASCII">
+<meta name="author" content="Creativix">
+<meta name="theme-color" content="#080c0a">
+
+<!-- Open Graph / Social Sharing -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="HERASCII — Portrait Compiled From Code">
+<meta property="og:description" content="Interactive generative portrait art compiled character by character from live JavaScript source code. Switch between 3 portraits, zoom into code, or fill full screen.">
+<meta property="og:image" content="assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="HERASCII interactive portrait compiled from live code characters">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="HERASCII — Portrait Compiled From Code">
+<meta name="twitter:description" content="Interactive generative portrait art compiled character by character from live JavaScript source code.">
+<meta name="twitter:image" content="assets/og-image.png">
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0e0d'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='28' fill='%2363d49b'%3E%7B%23%7D%3C/text%3E%3C/svg%3E">
+
+<style>
+:root {
+  --bg: #080c0a;
+  --fg: #e6efe9;
+  --accent: #66d49a;
+  --accent-glow: rgba(102, 212, 154, 0.18);
+  --border: rgba(255, 255, 255, 0.12);
+  --btn-bg: rgba(255, 255, 255, 0.04);
+  --btn-hover: rgba(102, 212, 154, 0.14);
+  color-scheme: dark;
+}
+
+/* Portrait 1: Solid Deep Forest Charcoal */
+:root[data-portrait="1"] {
+  --bg: #0d1712;
+  --fg: #d9efe2;
+  --accent: #66d49a;
+  --btn-hover: rgba(102, 212, 154, 0.14);
+}
+
+/* Portrait 2: Solid Black + Red Matrix Theme */
+:root[data-portrait="2"] {
+  --bg: #000000;
+  --fg: #ff8d83;
+  --accent: #ff3b30;
+  --btn-hover: rgba(255, 59, 48, 0.15);
+}
+
+/* Portrait 3: Solid Deep Plum Charcoal */
+:root[data-portrait="3"] {
+  --bg: #160e12;
+  --fg: #f3d8e2;
+  --accent: #df829f;
+  --btn-hover: rgba(223, 130, 159, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--fg);
+  font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: calc(12px + env(safe-area-inset-top, 0px)) 14px calc(16px + env(safe-area-inset-bottom, 0px));
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.stage {
+  position: relative;
+  width: min(100%, calc(70dvh * 16 / 9), 1040px);
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: #000;
+}
+
+canvas#view {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  cursor: zoom-in;
+  touch-action: manipulation;
+}
+
+/* Fullscreen mode: clean fit on desktop, rotated YouTube-style on portrait mobile */
+body.is-fillscreen {
+  overflow: hidden;
+}
+
+.stage.fillscreen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  aspect-ratio: auto;
+  border: none;
+  border-radius: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #000;
+}
+
+.stage.fillscreen canvas#view {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+@media (orientation: portrait) {
+  .stage.fillscreen canvas#view {
+    width: 100dvh;
+    height: 100vw;
+    flex-shrink: 0;
+    transform: rotate(90deg);
+    object-fit: contain;
+  }
+}
+
+#fsExitBtn {
+  display: none;
+  position: fixed;
+  top: calc(14px + env(safe-area-inset-top, 0px));
+  right: calc(14px + env(safe-area-inset-right, 0px));
+  z-index: 110;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 50%;
+  justify-content: center;
+  align-items: center;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: rgba(255, 255, 255, 0.55);
+  font-weight: 600;
+  font-size: 12px;
+  opacity: 0.55;
+  transition: opacity 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+#fsExitBtn:hover {
+  opacity: 0.95;
+  border-color: rgba(255, 255, 255, 0.65);
+  color: #fff;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.stage.fillscreen #fsExitBtn {
+  display: inline-flex;
+}
+
+#term {
+  width: min(100%, calc(70dvh * 16 / 9), 1040px);
+  height: 6.2em;
+  line-height: 1.5;
+  white-space: pre;
+  overflow: hidden;
+  font-variant-numeric: tabular-nums;
+  opacity: 0.9;
+}
+
+.controls {
+  width: min(100%, calc(70dvh * 16 / 9), 1040px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.group {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+button {
+  font: inherit;
+  color: var(--fg);
+  background: var(--btn-bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 8px 13px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+  user-select: none;
+}
+
+button:hover {
+  border-color: var(--accent);
+  background: var(--btn-hover);
+}
+
+button.is-active {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--btn-hover);
+}
+
+.swatch {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+</style>
+</head>
+<body>
+<div class="stage" id="stage">
+  <canvas id="view" role="img" aria-label="Portrait made of code characters. Click to zoom."></canvas>
+  <button id="fsExitBtn" type="button" title="Exit fullscreen (E / Esc)">E</button>
+</div>
+
+<div id="term">loading…</div>
+
+<div class="controls">
+  <div class="group">
+    <button type="button" data-img="1" class="img-btn is-active"><span class="swatch" style="background:#66d49a"></span>Image 1</button>
+    <button type="button" data-img="2" class="img-btn"><span class="swatch" style="background:#ff3b30"></span>Image 2</button>
+    <button type="button" data-img="3" class="img-btn"><span class="swatch" style="background:#df829f"></span>Image 3</button>
+  </div>
+  <div class="group">
+    <button id="again" type="button">Replay</button>
+    <button id="mode" type="button">Code view</button>
+    <button id="fillBtn" type="button">Full</button>
+  </div>
+</div>
+
+<script src="assets/portraits.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const view = $('view'), g = view.getContext('2d'), term = $('term'), stage = $('stage');
+const modeBtn = $('mode'), fillBtn = $('fillBtn');
+
+const PORTRAITS = {
+  1: { src: 'assets/portrait-1.jpg', rainRgb: '150, 232, 190', rainHead: '#e8fff3' },
+  2: { src: 'assets/portrait-2.jpg', rainRgb: '255, 150, 140', rainHead: '#ffd9d4' },
+  3: { src: 'assets/portrait-3.jpg', rainRgb: '236, 166, 188', rainHead: '#ffeaf0' }
+};
+
+const CODE = document.currentScript.textContent.replace(/\s+/g, '_');
+const S = 2, img = new Image(), rnd = n => Math.random() * n | 0;
+let currentId = 1, W = 1248, H = 702, ax, codeArt, litPat, layers, drops, lines, t0, raf, tick = 0;
+let codeView = false, zoom = 1, goal = 1, cx = 0, cy = 0, gx = 0, gy = 0, isFillScreen = false;
+
+function layer(cw, ch, ox, oy, dur, rain, seed) {
+  const cols = Math.ceil((W + ox) / cw), rows = Math.ceil((H + oy) / ch), n = cols * rows;
+  const key = new Float32Array(n);
+  const delay = Array.from({ length: cols }, Math.random);
+  const speed = Array.from({ length: cols }, () => 0.4 + Math.random());
+  for (let i = 0; i < n; i++) key[i] = rain ? delay[i % cols] + ((i / cols | 0) / rows) * speed[i % cols] : Math.random();
+  const order = Uint32Array.from({ length: n }, (_, i) => i).sort((a, b) => key[a] - key[b]);
+  return { cw, ch, ox, oy, cols, n, order, dur, seed, done: 0 };
+}
+
+function where(L, k) {
+  const i = L.order[k];
+  return [i, (i % L.cols) * L.cw - L.ox, (i / L.cols | 0) * L.ch - L.oy];
+}
+
+function paint(L, to) {
+  ax.font = 'bold ' + (L.ch + 1.5) + 'px monospace';
+  for (let k = L.done; k < to; k++) {
+    const [i, x, y] = where(L, k);
+    ax.fillText(CODE[(i + L.seed) % CODE.length], x, y);
+  }
+  L.done = to;
+}
+
+function grid(c, cw, ch, x0, y0, x1, y1) {
+  c.font = '900 ' + ch * 1.15 + 'px monospace';
+  c.lineWidth = ch * 0.07;
+  c.textBaseline = 'top';
+  const cols = Math.ceil(W / cw);
+  for (let r = Math.max(0, y0 / ch | 0); r * ch < Math.min(H, y1); r++) {
+    for (let q = Math.max(0, x0 / cw | 0); q * cw < Math.min(W, x1); q++) {
+      const s = CODE[(r * cols + q) % CODE.length];
+      c.fillText(s, q * cw, r * ch);
+      c.strokeText(s, q * cw, r * ch);
+    }
+  }
+}
+
+function draw(done) {
+  const p = PORTRAITS[currentId];
+  zoom += (goal - zoom) * 0.12;
+  cx += (gx - cx) * 0.12;
+  cy += (gy - cy) * 0.12;
+  const sw = W / zoom, sh = H / zoom;
+  const sx = Math.max(0, Math.min(W - sw, cx - sw / 2));
+  const sy = Math.max(0, Math.min(H - sh, cy - sh / 2));
+
+  g.setTransform(1, 0, 0, 1, 0, 0);
+  g.fillStyle = '#000';
+  g.fillRect(0, 0, W * S, H * S);
+  g.drawImage(codeView ? codeArt : ax.canvas, sx * S, sy * S, sw * S, sh * S, 0, 0, W * S, H * S);
+  g.setTransform(S * zoom, 0, 0, S * zoom, -sx * S * zoom, -sy * S * zoom);
+
+  const a = done ? Math.min(1, Math.max(0, (zoom - 1.4) / 1.6)) : 0;
+  if (a) {
+    g.globalAlpha = a;
+    g.fillStyle = '#000';
+    g.fillRect(sx, sy, sw, sh);
+    g.fillStyle = g.strokeStyle = litPat;
+    grid(g, 4, 6, sx, sy, sx + sw, sy + sh);
+  }
+
+  const size = 16 / Math.sqrt(zoom);
+  g.font = 'bold ' + size + 'px monospace';
+  g.textBaseline = 'top';
+  g.globalAlpha = done ? 0.3 : 0.85;
+  for (const d of drops) {
+    d.y += d.v;
+    if (d.y > H + 8 * size) { d.y = -rnd(H); d.x = rnd(W); }
+    for (let j = 0; j < 7; j++) {
+      g.fillStyle = j ? 'rgba(' + p.rainRgb + ',' + (0.5 - j * 0.07) + ')' : p.rainHead;
+      g.fillText(CODE[rnd(CODE.length)], d.x, d.y - j * size);
+    }
+  }
+  g.globalAlpha = 1;
+}
+
+function log(cur, placed, total) {
+  const snip = i => CODE.substr(Math.abs(i) % Math.max(1, CODE.length - 36), 36);
+  if (cur && cur.done > 0) {
+    const [i] = where(cur, cur.done - 1);
+    lines.push('> ' + snip(i + cur.seed));
+  } else {
+    lines.push('> ' + snip(tick * 7));
+  }
+  if (lines.length > 2) lines.shift();
+  const isDone = total > 0 && placed >= total;
+  const pct = total ? Math.floor(placed / total * 100) : 0;
+  term.textContent = (isDone ? '✓ built, still running' : 'building ' + pct + '%') + '\n' +
+    placed.toLocaleString('en-US') + ' code characters\n' + lines.join('\n');
+}
+
+function frame(now) {
+  let t = now - t0, placed = 0, total = 0, cur = null;
+  for (const L of layers) {
+    const to = Math.floor(L.n * Math.min(1, Math.max(0, t / L.dur)));
+    if (to > L.done) { paint(L, to); cur = L; }
+    placed += L.done; total += L.n; t -= L.dur;
+  }
+  draw(placed === total);
+  if (tick++ % 6 === 0) log(cur, placed, total);
+  raf = requestAnimationFrame(frame);
+}
+
+function run() {
+  cancelAnimationFrame(raf);
+  ax.save();
+  ax.fillStyle = '#000';
+  ax.fillRect(0, 0, W, H);
+  ax.restore();
+  layers = [
+    layer(10, 14, 0, 0, 3500, true, 0),
+    layer(6, 9, 3, 4, 3500, true, 41),
+    ...[[0, 0], [2, 3], [1, 1.5], [3, 4.5]].map(([x, y], n) => layer(4, 6, x, y, 1800, false, 97 * n + 13))
+  ];
+  drops = Array.from({ length: 18 }, () => ({ x: rnd(W), y: -rnd(H), v: 5 + Math.random() * 6 }));
+  lines = [];
+  zoom = goal = 1;
+  cx = gx = W / 2;
+  cy = gy = H / 2;
+  view.style.cursor = 'zoom-in';
+  t0 = performance.now();
+  raf = requestAnimationFrame(frame);
+}
+
+function setPortrait(id) {
+  currentId = Number(id);
+  document.documentElement.setAttribute('data-portrait', String(currentId));
+  document.querySelectorAll('.img-btn').forEach(btn => {
+    btn.classList.toggle('is-active', Number(btn.dataset.img) === currentId);
+  });
+  img.src = (window.PORTRAIT_DATA && window.PORTRAIT_DATA[String(currentId)]) || PORTRAITS[currentId].src;
+}
+
+function setFillScreen(active) {
+  isFillScreen = active;
+  stage.classList.toggle('fillscreen', isFillScreen);
+  document.body.classList.toggle('is-fillscreen', isFillScreen);
+  if (isFillScreen && stage.requestFullscreen && !document.fullscreenElement) {
+    stage.requestFullscreen().catch(() => {});
+  } else if (!isFillScreen && document.fullscreenElement) {
+    document.exitFullscreen().catch(() => {});
+  }
+}
+
+img.onload = () => {
+  W = img.width; H = img.height;
+  view.width = W * S; view.height = H * S;
+
+  const tone = m => {
+    const k = document.createElement('canvas');
+    k.width = W; k.height = H;
+    const x = k.getContext('2d');
+    x.drawImage(img, 0, 0);
+    const d = x.getImageData(0, 0, W, H), p = d.data;
+    for (let i = 0; i < p.length; i += 4) {
+      if (currentId === 2) {
+        const lum = 0.299 * p[i] + 0.587 * p[i + 1] + 0.114 * p[i + 2];
+        p[i] = Math.min(255, lum * 1.25 * m);
+        p[i + 1] = Math.min(255, lum * 0.2 * m);
+        p[i + 2] = Math.min(255, lum * 0.18 * m);
+      } else {
+        p[i] = Math.min(255, p[i] * m);
+        p[i + 1] = Math.min(255, p[i + 1] * m);
+        p[i + 2] = Math.min(255, p[i + 2] * m);
+      }
+    }
+    x.putImageData(d, 0, 0);
+    return k;
+  };
+
+  const surface = ink => {
+    const k = document.createElement('canvas');
+    k.width = W * S; k.height = H * S;
+    const x = k.getContext('2d');
+    x.scale(S, S);
+    x.textBaseline = 'top';
+    x.fillStyle = '#000';
+    x.fillRect(0, 0, W, H);
+    x.fillStyle = x.strokeStyle = x.createPattern(ink, 'no-repeat');
+    return x;
+  };
+
+  const lit = tone(1.38);
+  ax = surface(tone(1.08));
+  const c = surface(lit);
+  grid(c, 5, 7.5, 0, 0, W, H);
+  codeArt = c.canvas;
+  litPat = g.createPattern(lit, 'no-repeat');
+  run();
+};
+
+$('again').onclick = run;
+modeBtn.onclick = () => {
+  codeView = !codeView;
+  modeBtn.textContent = codeView ? 'Accurate view' : 'Code view';
+  modeBtn.classList.toggle('is-active', codeView);
+};
+fillBtn.onclick = () => setFillScreen(true);
+$('fsExitBtn').onclick = () => setFillScreen(false);
+
+document.querySelectorAll('.img-btn').forEach(btn => {
+  btn.addEventListener('click', () => setPortrait(btn.dataset.img));
+});
+
+document.addEventListener('fullscreenchange', () => {
+  if (!document.fullscreenElement && isFillScreen) {
+    isFillScreen = false;
+    stage.classList.remove('fillscreen');
+    document.body.classList.remove('is-fillscreen');
+  }
+});
+
+document.addEventListener('keydown', e => {
+  if (e.key === '1' || e.key === '2' || e.key === '3') setPortrait(e.key);
+  else if (e.key === 'f' || e.key === 'F') setFillScreen(!isFillScreen);
+  else if ((e.key === 'e' || e.key === 'E' || e.key === 'Escape') && isFillScreen) setFillScreen(false);
+  else if (e.key === 'r' || e.key === 'R') run();
+  else if (e.key === 'c' || e.key === 'C') modeBtn.click();
+});
+
+view.onclick = e => {
+  if (goal > 1) {
+    goal = 1; gx = W / 2; gy = H / 2;
+  } else {
+    const r = view.getBoundingClientRect();
+    goal = 5;
+    gx = (e.clientX - r.left) / r.width * W;
+    gy = (e.clientY - r.top) / r.height * H;
+  }
+  view.style.cursor = goal > 1 ? 'zoom-out' : 'zoom-in';
+};
+
+setPortrait(1);
+</script>
+</body>
+</html>

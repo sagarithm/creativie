@@ -1,163 +1,625 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light" class="scroll-smooth">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Creativie — Interactive &amp; Event Web Pages</title>
+<title>Creativie — Handcrafted Interactive &amp; Event Web Pages</title>
 <meta name="description" content="Creativie is an open-source collection of handcrafted, creative, and event-based interactive web pages built with vanilla HTML, CSS, and JavaScript.">
 <meta name="keywords" content="Creativie, creative coding, interactive web pages, generative art, ASCII art, event web templates, HTML5 canvas, GitHub Pages">
-<meta name="theme-color" content="#0d1117">
+<meta name="theme-color" content="#e5eeec">
 
-<!-- Open Graph / Social Sharing -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Creativie">
-<meta property="og:title" content="Creativie — Interactive &amp; Event Web Pages">
+<meta property="og:title" content="Creativie — Handcrafted Interactive &amp; Event Web Pages">
 <meta property="og:description" content="Open-source collection of handcrafted, creative, and event-based interactive web pages. Zero build step, fork-ready, and GitHub Pages deployable.">
 <meta property="og:image" content="herascii/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Creativie showcase preview featuring HERASCII">
 
-<!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Creativie — Interactive &amp; Event Web Pages">
+<meta name="twitter:title" content="Creativie — Handcrafted Interactive &amp; Event Web Pages">
 <meta name="twitter:description" content="Open-source collection of handcrafted, creative, and event-based interactive web pages. Zero build step and fork-ready.">
 <meta name="twitter:image" content="herascii/assets/og-image.png">
 
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230d1117'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='26' fill='%2366d49a'%3EC%3C/text%3E%3C/svg%3E">
-<style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  min-height: 100dvh;
-  background: #0d1117;
-  color: #e6edf3;
-  font: 14px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 48px 20px;
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23141414'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-size='32' fill='%23fff23a'%3EC%3C/text%3E%3C/svg%3E">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<style type="text/tailwindcss">
+@theme {
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Inter Tight", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
 }
-.wrap {
-  width: 100%;
-  max-width: 920px;
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
+
+:root {
+  --paper: #e5eeec;
+  --ink: #141414;
+  --soft: #3b403f;
+  --muted: #6a7371;
+  --line: rgba(20, 20, 20, 0.55);
+  --faint: rgba(20, 20, 20, 0.1);
+  --accent: #ff5b47;
+  color-scheme: light;
 }
-header {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
-  flex-wrap: wrap;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-  padding-bottom: 16px;
+
+:root[data-theme="dark"] {
+  --paper: #0f1413;
+  --ink: #e7eeec;
+  --soft: #c3ccc9;
+  --muted: #8a9491;
+  --line: rgba(231, 238, 236, 0.3);
+  --faint: rgba(231, 238, 236, 0.1);
+  color-scheme: dark;
 }
-h1 {
-  margin: 0;
-  font-size: 20px;
-  letter-spacing: 0.04em;
+
+html, body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  transition: background-color 0.4s ease, color 0.4s ease;
 }
-.sub {
-  margin: 6px 0 0;
-  color: #8b949e;
-  font-size: 13px;
+
+::selection {
+  background: #fff23a;
+  color: #141414;
 }
-.gh-link {
-  color: #66d49a;
-  text-decoration: none;
-  border: 1px solid rgba(102, 212, 154, 0.4);
-  padding: 6px 12px;
-  border-radius: 6px;
-  font-size: 12px;
+
+.ruled-line { border-color: var(--line); }
+.text-ink { color: var(--ink); }
+.text-soft { color: var(--soft); }
+.text-muted { color: var(--muted); }
+
+.serif-cond {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.025em;
+  display: inline-block;
+  transform: scaleX(0.86);
+  transform-origin: left center;
 }
-.gh-link:hover {
-  background: rgba(102, 212, 154, 0.12);
+.serif-cond-center {
+  transform-origin: center center;
 }
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 18px;
+
+.hero-ch {
+  display: inline-block;
+  transition: transform 0.45s cubic-bezier(0.3, 1.7, 0.5, 1), color 0.2s;
 }
-.card {
-  display: flex;
-  flex-direction: column;
-  text-decoration: none;
-  color: inherit;
-  background: #161b22;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 10px;
-  overflow: hidden;
-  transition: border-color 0.2s ease, transform 0.15s ease;
+.hero-ch:hover { transform: translateY(-0.07em) rotate(-6deg); }
+.hero-ch:nth-of-type(2n):hover { transform: translateY(-0.05em) rotate(5deg); }
+
+.nav-link {
+  position: relative;
+  padding: 4px 0;
 }
-.card:hover {
-  border-color: #66d49a;
-  transform: translateY(-2px);
+.nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.card img {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: cover;
-  display: block;
-  background: #000;
+.nav-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
 }
-.card-body {
-  padding: 14px 16px;
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
+
+.brand:hover .brand-dot {
+  transform: scale(1.35) rotate(90deg);
 }
-.card-title {
-  font-weight: 700;
-  font-size: 14px;
-  color: #e6edf3;
+.brand-dot {
+  transition: transform 0.4s cubic-bezier(0.3, 1.6, 0.5, 1);
 }
-.card-desc {
-  font-size: 12px;
-  color: #8b949e;
+
+.hero-sticker {
+  position: absolute;
+  z-index: 10;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+  transition: transform 0.3s cubic-bezier(0.3, 1.6, 0.5, 1), filter 0.25s;
+  filter: drop-shadow(0 2px 0 rgba(0,0,0,0.08)) drop-shadow(0 8px 14px rgba(0,0,0,0.14));
 }
-footer {
-  margin-top: auto;
-  padding-top: 20px;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  color: #8b949e;
-  font-size: 12px;
-  display: flex;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 8px;
+.hero-sticker:hover {
+  transform: rotate(-6deg) scale(1.07);
 }
-footer a {
-  color: #66d49a;
-  text-decoration: none;
+.hero-sticker:active, .hero-sticker[data-lift="true"] {
+  cursor: grabbing;
+  transform: scale(1.13) rotate(4deg);
+  filter: drop-shadow(0 18px 20px rgba(0,0,0,0.24));
+}
+
+@keyframes slow-spin {
+  to { transform: rotate(360deg); }
+}
+.spin-slow {
+  animation: slow-spin 28s linear infinite;
+}
+
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(5px); }
+}
+.bob {
+  animation: bob 1.8s ease-in-out infinite;
+}
+
+.draw-loop {
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+  animation: draw-path 1.5s 0.4s cubic-bezier(0.6, 0.1, 0.3, 1) forwards;
+}
+@keyframes draw-path {
+  to { stroke-dashoffset: 0; }
+}
+
+.sheet-sticker {
+  position: absolute;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  cursor: grab;
+  filter: drop-shadow(0 3px 0 rgba(0,0,0,0.08)) drop-shadow(0 8px 14px rgba(0,0,0,0.14));
+  transition: transform 0.2s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.sheet-sticker:active {
+  cursor: grabbing;
+  transform: scale(1.12);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 </style>
 </head>
-<body>
-<div class="wrap">
-  <header>
-    <div>
-      <h1>CREATIVIE</h1>
-      <p class="sub">Open-source creative &amp; event-based web pages — zero build step, fork-ready.</p>
+<body class="min-h-dvh">
+
+  <header class="sticky top-0 z-40 border-b ruled-line backdrop-blur-md" style="background: color-mix(in oklab, var(--paper) 86%, transparent);">
+    <div class="mx-auto grid h-11 max-w-[1440px] grid-cols-6 items-center gap-3 px-4 text-[12.5px] sm:px-7">
+      <a href="./" class="brand col-span-2 inline-flex items-center justify-self-start font-medium text-ink">
+        <span class="brand-dot mr-2 inline-block h-[7px] w-[7px] rounded-[2px]" style="background: var(--accent);"></span>
+        <span>Creativie</span>
+      </a>
+
+      <nav class="col-span-4 flex items-center justify-end gap-4 sm:gap-7">
+        <a href="#projects" class="nav-link hidden sm:inline-block">Projects</a>
+        <a href="#play" class="nav-link hidden sm:inline-block">Play</a>
+        <a href="#contribute" class="nav-link hidden sm:inline-block">Contribute</a>
+        <a href="https://sagarithm.me/contact" target="_blank" rel="noopener" class="nav-link">Contact</a>
+        <button id="themeBtn" type="button" class="nav-link inline-flex items-center gap-1.5" title="Toggle light/dark paper">
+          <i data-lucide="sun-moon" class="h-3.5 w-3.5"></i>
+          <span id="themeLabel">Dark</span>
+        </button>
+        <a href="https://github.com/sagarithm/creativie" target="_blank" rel="noopener" class="nav-link inline-flex items-center gap-1.5">
+          <i data-lucide="star" class="h-3.5 w-3.5"></i>
+          <span>Star</span>
+        </a>
+      </nav>
     </div>
-    <a class="gh-link" href="https://github.com/sagarithm/creativie" target="_blank" rel="noopener">GitHub Repo ↗</a>
   </header>
 
-  <section class="grid" aria-label="Projects">
-    <a class="card" href="herascii/">
-      <img src="herascii/assets/og-image.png" alt="HERASCII preview">
-      <div class="card-body">
-        <span class="card-title">HERASCII</span>
-        <span class="card-desc">Interactive code-rain portrait compiled from live JavaScript.</span>
-      </div>
-    </a>
-  </section>
+  <main>
+    <section class="relative overflow-hidden px-4 pb-10 pt-14 text-center sm:px-7 sm:pb-16 sm:pt-24">
+      <div class="relative mx-auto max-w-5xl">
+        <div class="relative inline-block">
+          <h1 id="heroTitle" class="serif-cond serif-cond-center select-none whitespace-nowrap text-[clamp(4.4rem,16vw,13.5rem)] leading-[0.95] text-ink">
+            Creativie.
+          </h1>
 
-  <footer>
-    <span>Creativie · MIT License</span>
-    <a href="https://github.com/sagarithm/creativie/fork" target="_blank" rel="noopener">Fork Template ↗</a>
+          <div class="hero-sticker -top-5 right-[8%] h-14 w-14 sm:-top-5 sm:right-[18%] sm:h-28 sm:w-28"
+               data-sticker="1" style="transform: rotate(-10deg);" title="Drag or click me">
+            <svg class="spin-slow absolute inset-0 h-full w-full" viewBox="0 0 100 100" fill="#fff23a" aria-hidden="true">
+              <path d="M50 2 L57 18 L73 7 L71 25 L90 23 L80 39 L98 46 L82 56 L95 70 L76 72 L81 90 L63 82 L59 99 L47 84 L35 98 L33 80 L15 86 L23 69 L5 66 L19 53 L4 41 L22 37 L14 20 L32 25 L34 6 L47 19 Z"/>
+            </svg>
+            <span class="sticker-text relative z-10 flex h-full w-full items-center justify-center px-1.5 text-center text-[7.5px] font-semibold uppercase leading-tight tracking-wide text-[#141414] sm:px-3 sm:text-xs">
+              Zero build step
+            </span>
+          </div>
+
+          <div class="hero-sticker -bottom-4 -right-2 h-10 w-20 sm:-bottom-4 sm:-right-6 sm:h-20 sm:w-32"
+               data-sticker="2" style="transform: rotate(11deg);" title="Drag or click me">
+            <div class="absolute inset-0 rounded-full" style="background: #ff5b47;"></div>
+            <span class="sticker-text relative z-10 flex h-full w-full items-center justify-center px-2 text-center text-[8px] font-semibold uppercase leading-tight tracking-wide text-[#141414] sm:px-3 sm:text-xs">
+              Fork &amp; remix
+            </span>
+          </div>
+        </div>
+
+        <div class="relative mx-auto mt-10 max-w-xl sm:mt-12">
+          <svg class="pointer-events-none absolute -left-40 -top-6 hidden h-28 w-44 text-ink md:block" viewBox="0 0 180 110" fill="none" aria-hidden="true">
+            <path class="draw-loop" d="M12 18 C 30 90, 96 96, 98 54 C 100 22, 62 24, 66 56 C 70 86, 134 84, 166 56" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M156 50 L168 56 L158 65" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+
+          <p class="text-balance text-[15px] leading-snug text-ink sm:text-[17px]">
+            An open-source archive of cute, creative, and event-based web pages — built with plain HTML, CSS, and JavaScript so anyone can
+            <a href="https://github.com/sagarithm/creativie/fork" target="_blank" rel="noopener"
+               class="underline decoration-1 underline-offset-4 transition-colors hover:text-[#ff5b47]">fork, customize, and deploy</a>
+            on GitHub Pages in seconds.
+          </p>
+        </div>
+
+        <a href="#projects" class="mt-14 inline-flex flex-col items-center gap-2 text-[11px] font-medium uppercase tracking-[0.08em] text-ink transition-colors hover:text-[#ff5b47] sm:mt-20">
+          <span>The good stuff</span>
+          <i data-lucide="arrow-down" class="bob h-4 w-4"></i>
+        </a>
+      </div>
+    </section>
+
+    <section id="projects" class="scroll-mt-11">
+      <article class="reveal">
+        <div class="mx-auto grid max-w-[1440px] grid-cols-6 items-start gap-x-4 gap-y-3 border-y ruled-line px-4 py-5 text-[12.5px] sm:px-7">
+          <div class="col-span-6 flex items-baseline gap-2 md:col-span-2">
+            <a href="herascii/" class="group inline-flex items-baseline gap-2">
+              <h2 class="serif-cond text-[34px] leading-none text-ink sm:text-[46px]">HERASCII</h2>
+              <span class="text-xl font-light transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-1">↗</span>
+            </a>
+          </div>
+          <dl class="col-span-3 md:col-span-1">
+            <dt class="font-medium text-ink">Category</dt>
+            <dd class="text-soft">Generative Art</dd>
+          </dl>
+          <dl class="col-span-3 md:col-span-1">
+            <dt class="font-medium text-ink">Stack</dt>
+            <dd class="text-soft">HTML5 Canvas, Vanilla JS</dd>
+          </dl>
+          <div class="col-span-6 flex flex-col gap-3 md:col-span-2">
+            <p class="max-w-[46ch] text-ink">
+              Interactive portrait compiled character-by-character from live JavaScript. Features 3 portraits, 5× code zoom, red matrix hue mode, and rotated mobile fullscreen.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 font-mono text-xs">
+              <a href="herascii/" class="inline-flex items-center gap-1.5 rounded-full border ruled-line px-3 py-1 font-medium text-ink transition hover:border-[#ff5b47] hover:text-[#ff5b47]">
+                <i data-lucide="eye" class="h-3.5 w-3.5"></i>
+                <span>Preview</span>
+              </a>
+              <a href="https://github.com/sagarithm/creativie/tree/main/herascii" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 rounded-full border ruled-line px-3 py-1 font-medium text-ink transition hover:border-[#ff5b47] hover:text-[#ff5b47]">
+                <i data-lucide="code-2" class="h-3.5 w-3.5"></i>
+                <span>Code</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="reveal">
+        <div class="mx-auto grid max-w-[1440px] grid-cols-6 items-start gap-x-4 gap-y-3 border-b ruled-line px-4 py-5 text-[12.5px] sm:px-7">
+          <div class="col-span-6 flex items-baseline gap-2 md:col-span-2">
+            <a href="weddinginvite/" class="group inline-flex items-baseline gap-2">
+              <h2 class="serif-cond text-[34px] leading-none text-ink sm:text-[46px]">Wedding Invite</h2>
+              <span class="text-xl font-light transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-1">↗</span>
+            </a>
+          </div>
+          <dl class="col-span-3 md:col-span-1">
+            <dt class="font-medium text-ink">Category</dt>
+            <dd class="text-soft">Event &amp; Celebration</dd>
+          </dl>
+          <dl class="col-span-3 md:col-span-1">
+            <dt class="font-medium text-ink">Stack</dt>
+            <dd class="text-soft">HTML, CSS, Vanilla JS</dd>
+          </dl>
+          <div class="col-span-6 flex flex-col gap-3 md:col-span-2">
+            <p class="max-w-[46ch] text-ink">
+              Royal Indian wedding invitation with animated palace gate reveal, Sanskrit invocation, background music, ceremony timeline, and venue details.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 font-mono text-xs">
+              <a href="weddinginvite/" class="inline-flex items-center gap-1.5 rounded-full border ruled-line px-3 py-1 font-medium text-ink transition hover:border-[#ff5b47] hover:text-[#ff5b47]">
+                <i data-lucide="eye" class="h-3.5 w-3.5"></i>
+                <span>Preview</span>
+              </a>
+              <a href="https://github.com/sagarithm/creativie/tree/main/weddinginvite" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 rounded-full border ruled-line px-3 py-1 font-medium text-ink transition hover:border-[#ff5b47] hover:text-[#ff5b47]">
+                <i data-lucide="code-2" class="h-3.5 w-3.5"></i>
+                <span>Code</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="reveal">
+        <div class="mx-auto grid max-w-[1440px] grid-cols-6 items-start gap-x-4 gap-y-3 border-b ruled-line px-4 py-5 text-[12.5px] sm:px-7">
+          <div class="col-span-6 flex items-baseline gap-2 md:col-span-2">
+            <a href="https://github.com/sagarithm/creativie/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener" class="group inline-flex items-baseline gap-2">
+              <h2 class="serif-cond text-[34px] leading-none text-ink sm:text-[46px]">Your Idea</h2>
+              <span class="text-xl font-light transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-1">↗</span>
+            </a>
+          </div>
+          <dl class="col-span-3 md:col-span-1">
+            <dt class="font-medium text-ink">Category</dt>
+            <dd class="text-soft">Events, Gifts, Art</dd>
+          </dl>
+          <dl class="col-span-3 md:col-span-1">
+            <dt class="font-medium text-ink">Starter</dt>
+            <dd class="text-soft">_template/ folder</dd>
+          </dl>
+          <div class="col-span-6 flex flex-col gap-3 md:col-span-2">
+            <p class="max-w-[46ch] text-ink">
+              Want to contribute a birthday reveal, interactive love letter, or bug fix? Start from <code class="font-mono text-[11px] underline">_template/</code> and open a Pull Request.
+            </p>
+            <div class="flex flex-wrap items-center gap-3 font-mono text-xs">
+              <a href="https://github.com/sagarithm/creativie/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 rounded-full border ruled-line px-3 py-1 font-medium text-ink transition hover:border-[#ff5b47] hover:text-[#ff5b47]">
+                <i data-lucide="book-open" class="h-3.5 w-3.5"></i>
+                <span>Preview Guide</span>
+              </a>
+              <a href="https://github.com/sagarithm/creativie/tree/main/_template" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 rounded-full border ruled-line px-3 py-1 font-medium text-ink transition hover:border-[#ff5b47] hover:text-[#ff5b47]">
+                <i data-lucide="code-2" class="h-3.5 w-3.5"></i>
+                <span>Code</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="play" class="reveal scroll-mt-11">
+      <div class="mx-auto grid max-w-[1440px] grid-cols-6 items-start gap-x-4 gap-y-2 border-b ruled-line px-4 py-3 text-[12.5px] sm:px-7">
+        <div class="col-span-6 md:col-span-2">
+          <h2 class="serif-cond text-[32px] leading-none text-ink sm:text-[42px]">Play</h2>
+        </div>
+        <dl class="col-span-3 md:col-span-1">
+          <dt class="font-medium text-ink">Sticker sheet</dt>
+          <dd class="text-soft">SVG drawn in code</dd>
+        </dl>
+        <dl class="col-span-3 md:col-span-1">
+          <dt class="font-medium text-ink">Controls</dt>
+          <dd class="text-soft">Drag, stamp, peel</dd>
+        </dl>
+        <p class="col-span-6 max-w-[46ch] text-ink md:col-span-2">
+          Drag the stickers around, stamp new ones from the tray below, or clear the board and start fresh.
+        </p>
+      </div>
+
+      <div class="mx-auto max-w-[1440px] px-4 py-6 sm:px-7">
+        <div id="stickerBoard" class="relative h-72 w-full overflow-hidden rounded-xl border ruled-line sm:h-80"
+             style="background-image: radial-gradient(var(--faint) 1px, transparent 1px); background-size: 20px 20px;">
+        </div>
+
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="font-mono text-[11px] uppercase tracking-wider text-muted">Stamp:</span>
+            <button type="button" data-stamp="sun" class="stamp-btn inline-flex items-center gap-1.5 rounded-full border ruled-line px-3 py-1 transition hover:bg-black/5">
+              <i data-lucide="sun" class="h-3.5 w-3.5 text-amber-500"></i> Sun
+            </button>
+            <button type="button" data-stamp="heart" class="stamp-btn inline-flex items-center gap-1.5 rounded-full border ruled-line px-3 py-1 transition hover:bg-black/5">
+              <i data-lucide="heart" class="h-3.5 w-3.5 text-rose-500"></i> Heart
+            </button>
+            <button type="button" data-stamp="bolt" class="stamp-btn inline-flex items-center gap-1.5 rounded-full border ruled-line px-3 py-1 transition hover:bg-black/5">
+              <i data-lucide="zap" class="h-3.5 w-3.5 text-yellow-500"></i> Spark
+            </button>
+            <button type="button" data-stamp="flower" class="stamp-btn inline-flex items-center gap-1.5 rounded-full border ruled-line px-3 py-1 transition hover:bg-black/5">
+              <i data-lucide="flower-2" class="h-3.5 w-3.5 text-emerald-500"></i> Bloom
+            </button>
+            <button type="button" data-stamp="hello" class="stamp-btn inline-flex items-center gap-1.5 rounded-full border ruled-line px-3 py-1 transition hover:bg-black/5">
+              <i data-lucide="smile" class="h-3.5 w-3.5 text-sky-500"></i> Hello!
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button id="shuffleBtn" type="button" class="inline-flex items-center gap-1.5 rounded-full border ruled-line px-3 py-1 transition hover:bg-black/5">
+              <i data-lucide="shuffle" class="h-3.5 w-3.5"></i> Shuffle
+            </button>
+            <button id="clearBtn" type="button" class="inline-flex items-center gap-1.5 rounded-full border ruled-line px-3 py-1 transition hover:bg-black/5">
+              <i data-lucide="eraser" class="h-3.5 w-3.5"></i> Peel all
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contribute" class="reveal scroll-mt-11 border-t ruled-line">
+      <div class="mx-auto grid max-w-[1440px] grid-cols-6 gap-x-4 gap-y-6 px-4 py-12 sm:px-7 sm:py-16">
+        <div class="col-span-6 md:col-span-2">
+          <h2 class="serif-cond text-[32px] leading-none text-ink sm:text-[44px]">Contribute</h2>
+          <p class="mt-3 max-w-xs text-[13px] text-soft">
+            Zero build tools. Relative paths only. Works on <code class="font-mono text-xs">file://</code> and GitHub Pages.
+          </p>
+        </div>
+
+        <div class="col-span-6 grid gap-6 sm:grid-cols-2 md:col-span-4">
+          <div class="rounded-xl border ruled-line p-5">
+            <div class="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-ink">
+              <i data-lucide="git-pull-request" class="h-4 w-4" style="color: var(--accent);"></i>
+              <span>Quick Start</span>
+            </div>
+            <pre class="mt-3 overflow-x-auto font-mono text-xs leading-relaxed text-soft"><code id="cloneCmd">git clone https://github.com/sagarithm/creativie.git
+cd creativie</code></pre>
+            <button id="copyBtn" type="button" class="mt-4 inline-flex items-center gap-1.5 rounded-full border ruled-line px-3 py-1 text-xs font-medium transition hover:bg-black/5">
+              <i data-lucide="copy" class="h-3.5 w-3.5"></i>
+              <span id="copyLabel">Copy command</span>
+            </button>
+          </div>
+
+          <div class="flex flex-col justify-between rounded-xl border ruled-line p-5">
+            <div>
+              <div class="mb-2 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-ink">
+                <i data-lucide="book-open" class="h-4 w-4" style="color: var(--accent);"></i>
+                <span>Open-Source Docs</span>
+              </div>
+              <p class="mt-2 text-[13px] text-soft">
+                Read the PR checklist, folder conventions, and starter template before submitting your page or bug fix.
+              </p>
+            </div>
+            <div class="mt-4 flex flex-wrap gap-3 text-xs font-medium">
+              <a href="https://github.com/sagarithm/creativie/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener" class="underline underline-offset-4 hover:text-[#ff5b47]">CONTRIBUTING.md ↗</a>
+              <a href="https://github.com/sagarithm/creativie/tree/main/_template" target="_blank" rel="noopener" class="underline underline-offset-4 hover:text-[#ff5b47]">_template/ ↗</a>
+              <a href="https://github.com/sagarithm/creativie/blob/main/SECURITY.md" target="_blank" rel="noopener" class="underline underline-offset-4 hover:text-[#ff5b47]">SECURITY.md ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="border-t ruled-line px-4 py-12 sm:px-7 sm:py-16">
+    <div class="mx-auto max-w-[1440px]">
+      <h2 class="serif-cond text-[clamp(2.8rem,8vw,6.2rem)] leading-[0.98] text-ink">
+        Let’s build something
+        <span class="relative inline-block italic">
+          playful.
+          <svg class="pointer-events-none absolute -bottom-2 left-0 w-full" viewBox="0 0 220 18" fill="none" aria-hidden="true">
+            <path d="M4 12 C 55 4, 150 16, 216 7" stroke="#ff5b47" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+        </span>
+      </h2>
+
+      <div class="mt-10 flex flex-wrap items-center justify-between gap-4 border-t ruled-line pt-5 text-xs text-soft">
+        <div class="flex items-center gap-3">
+          <span>Creativie · MIT License</span>
+          <span id="clock" class="font-mono text-muted"></span>
+        </div>
+        <div class="flex flex-wrap items-center gap-5">
+          <a href="https://sagarithm.me" target="_blank" rel="noopener" class="nav-link">Sagarithm</a>
+          <a href="https://github.com/sagarithm/creativie" target="_blank" rel="noopener" class="nav-link">GitHub</a>
+          <a href="https://github.com/sagarithm/creativie/fork" target="_blank" rel="noopener" class="nav-link">Fork</a>
+        </div>
+      </div>
+    </div>
   </footer>
-</div>
+
+  <script>
+    if (window.lucide) lucide.createIcons();
+
+    const heroTitle = document.getElementById('heroTitle');
+    heroTitle.innerHTML = [...heroTitle.textContent.trim()]
+      .map(ch => `<span class="hero-ch">${ch === ' ' ? '&nbsp;' : ch}</span>`)
+      .join('');
+
+    const themeBtn = document.getElementById('themeBtn');
+    const themeLabel = document.getElementById('themeLabel');
+    themeBtn.addEventListener('click', () => {
+      const root = document.documentElement;
+      const next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+      root.setAttribute('data-theme', next);
+      themeLabel.textContent = next === 'light' ? 'Dark' : 'Light';
+    });
+
+    const STICKER_LINES = {
+      1: ['Zero build step', 'Pure HTML & JS', 'Works offline!'],
+      2: ['Fork & remix', 'MIT licensed', 'GitHub Pages']
+    };
+    document.querySelectorAll('.hero-sticker').forEach(el => {
+      const id = el.dataset.sticker;
+      let idx = 0, ox = 0, oy = 0, sx = 0, sy = 0, moved = false;
+      el.addEventListener('pointerdown', e => {
+        el.setPointerCapture(e.pointerId);
+        el.dataset.lift = 'true';
+        sx = e.clientX; sy = e.clientY;
+        moved = false;
+        const onMove = ev => {
+          const dx = ev.clientX - sx, dy = ev.clientY - sy;
+          if (Math.hypot(dx, dy) > 4) moved = true;
+          el.style.translate = `${ox + dx}px ${oy + dy}px`;
+        };
+        const onUp = ev => {
+          el.dataset.lift = 'false';
+          ox += ev.clientX - sx; oy += ev.clientY - sy;
+          el.removeEventListener('pointermove', onMove);
+          el.removeEventListener('pointerup', onUp);
+          if (!moved) {
+            idx = (idx + 1) % STICKER_LINES[id].length;
+            el.querySelector('.sticker-text').textContent = STICKER_LINES[id][idx];
+          }
+        };
+        el.addEventListener('pointermove', onMove);
+        el.addEventListener('pointerup', onUp);
+      });
+    });
+
+    const board = document.getElementById('stickerBoard');
+    const SVG_STICKERS = {
+      sun: `<svg width="74" height="74" viewBox="0 0 80 80"><circle cx="40" cy="40" r="24" fill="#fff23a" stroke="#141414" stroke-width="2.5"/><circle cx="33" cy="36" r="2.5" fill="#141414"/><circle cx="47" cy="36" r="2.5" fill="#141414"/><path d="M32 45 Q40 52 48 45" fill="none" stroke="#141414" stroke-width="2.5" stroke-linecap="round"/></svg>`,
+      heart: `<svg width="72" height="68" viewBox="0 0 80 74"><path d="M40 66 C14 48 6 34 6 22 C6 12 14 5 23 5 C30 5 36 9 40 15 C44 9 50 5 57 5 C66 5 74 12 74 22 C74 34 66 48 40 66 Z" fill="#ff5b47" stroke="#141414" stroke-width="2.5"/></svg>`,
+      bolt: `<svg width="64" height="76" viewBox="0 0 64 76"><path d="M36 4 L10 42 H31 L24 72 L54 32 H33 Z" fill="#fff23a" stroke="#141414" stroke-width="2.5" stroke-linejoin="round"/></svg>`,
+      flower: `<svg width="74" height="74" viewBox="0 0 80 80"><g fill="#9ee6c3" stroke="#141414" stroke-width="2.2"><circle cx="40" cy="18" r="11"/><circle cx="62" cy="40" r="11"/><circle cx="40" cy="62" r="11"/><circle cx="18" cy="40" r="11"/></g><circle cx="40" cy="40" r="12" fill="#fff23a" stroke="#141414" stroke-width="2.2"/></svg>`,
+      hello: `<svg width="94" height="50" viewBox="0 0 94 50"><rect x="2" y="2" width="90" height="46" rx="23" fill="#b7d8ff" stroke="#141414" stroke-width="2.5"/><text x="47" y="30" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="700" font-size="16" fill="#141414">HELLO!</text></svg>`
+    };
+
+    function spawnSticker(kind, xPct, yPct, rot) {
+      const node = document.createElement('div');
+      node.className = 'sheet-sticker';
+      node.innerHTML = SVG_STICKERS[kind] || SVG_STICKERS.sun;
+      node.style.left = (xPct ?? (12 + Math.random() * 72)) + '%';
+      node.style.top = (yPct ?? (15 + Math.random() * 58)) + '%';
+      node.style.transform = `rotate(${rot ?? Math.round((Math.random() - 0.5) * 28)}deg)`;
+      let sx = 0, sy = 0, sl = 0, st = 0;
+      node.addEventListener('pointerdown', e => {
+        node.setPointerCapture(e.pointerId);
+        sx = e.clientX; sy = e.clientY;
+        sl = node.offsetLeft; st = node.offsetTop;
+        const onMove = ev => {
+          node.style.left = `${sl + ev.clientX - sx}px`;
+          node.style.top = `${st + ev.clientY - sy}px`;
+        };
+        const onUp = () => {
+          node.removeEventListener('pointermove', onMove);
+          node.removeEventListener('pointerup', onUp);
+        };
+        node.addEventListener('pointermove', onMove);
+        node.addEventListener('pointerup', onUp);
+      });
+      board.appendChild(node);
+    }
+
+    [['sun', 14, 24, -8], ['heart', 38, 42, 10], ['hello', 60, 22, -6], ['flower', 78, 46, 12]].forEach(s => spawnSticker(...s));
+
+    document.querySelectorAll('.stamp-btn').forEach(btn => {
+      btn.addEventListener('click', () => spawnSticker(btn.dataset.stamp));
+    });
+    document.getElementById('clearBtn').addEventListener('click', () => { board.innerHTML = ''; });
+    document.getElementById('shuffleBtn').addEventListener('click', () => {
+      board.querySelectorAll('.sheet-sticker').forEach(s => {
+        s.style.left = (10 + Math.random() * 74) + '%';
+        s.style.top = (12 + Math.random() * 62) + '%';
+        s.style.transform = `rotate(${Math.round((Math.random() - 0.5) * 32)}deg)`;
+      });
+    });
+
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      }
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    const copyBtn = document.getElementById('copyBtn');
+    const copyLabel = document.getElementById('copyLabel');
+    const cloneCmd = document.getElementById('cloneCmd');
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(cloneCmd.textContent.trim());
+        copyLabel.textContent = 'Copied!';
+        setTimeout(() => { copyLabel.textContent = 'Copy command'; }, 1800);
+      } catch {
+        copyLabel.textContent = 'Select & Ctrl+C';
+      }
+    });
+
+    const clock = document.getElementById('clock');
+    const updateClock = () => {
+      clock.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    };
+    updateClock();
+    setInterval(updateClock, 30000);
+  </script>
 </body>
 </html>

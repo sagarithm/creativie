@@ -12,6 +12,7 @@ An open-source collection of handcrafted, interactive, and event-based web pages
 | Project | Category | Live Demo | Source |
 | :--- | :--- | :--- | :--- |
 | **HERASCII** | Generative Code-Rain Portrait | [Live Demo](https://sagarithm.github.io/creativie/herascii/) | [herascii/](herascii/) |
+| **Wedding Invite** | Interactive Event Invitation | [Live Demo](https://sagarithm.github.io/creativie/weddinginvite/) | [weddinginvite/](weddinginvite/) |
 
 ---
 
@@ -51,6 +52,12 @@ creativie/
 │   ├── index.html
 │   ├── README.md
 │   └── assets/
+├── weddinginvite/                 # Royal Indian wedding invitation
+│   ├── index.html
+│   ├── README.md
+│   ├── css/
+│   ├── js/
+│   └── media/
 └── _template/                     # Starter boilerplate for new pages
     ├── index.html
     └── README.md

@@ -1,50 +1,48 @@
-# Creativie by Sagarithm
+# Creativie
 
-> **Sagarithm Creativie** — An open-source collection of handcrafted, interactive, and event-based web pages built with zero-dependency HTML, CSS, and JavaScript. Ready to fork, customize, and deploy on **GitHub Pages** in seconds.
+An open-source collection of handcrafted, interactive, and event-based web pages built with vanilla HTML, CSS, and JavaScript — zero build step, fork-ready, and deployable on GitHub Pages.
 
-**Live Showcase:** [https://sagarithm.github.io/Creativie/](https://sagarithm.github.io/Creativie/)  
-**Repository:** [https://github.com/sagarithm/Creativie](https://github.com/sagarithm/Creativie)
+- **Live Showcase:** [https://sagarithm.github.io/creativie/](https://sagarithm.github.io/creativie/)
+- **Repository:** [https://github.com/sagarithm/creativie](https://github.com/sagarithm/creativie)
 
 ---
 
-## Featured Pages
+## Pages
 
 | Project | Category | Live Demo | Source |
 | :--- | :--- | :--- | :--- |
-| **HERASCII** | Generative Code-Rain Portrait | [Open Live](https://sagarithm.github.io/Creativie/herascii/) | [herascii/](herascii/) |
+| **HERASCII** | Generative Code-Rain Portrait | [Live Demo](https://sagarithm.github.io/creativie/herascii/) | [herascii/](herascii/) |
 
 ---
 
-## Why Creativie?
+## Features
 
-- **Zero Build Step**: Pure HTML5, CSS3, and vanilla JavaScript — no bundlers, no Node dependencies.
-- **Works Everywhere**: Runs both directly from disk (`file://`) and hosted on GitHub Pages (`https://`).
-- **Fork & Remix Ready**: Every page lives in its own self-contained folder with relative paths and clear customization docs.
-- **Event & Keepsake Friendly**: Built for creative coding experiments, personalized gifts, digital invitations, and special occasions.
+- **Zero Build Step**: Pure HTML5, CSS3, and vanilla JavaScript.
+- **Works Offline & Online**: Runs both directly from disk (`file://`) and on GitHub Pages (`https://`).
+- **Self-Contained & Fork-Ready**: Each project lives in its own folder with relative asset paths so anyone can remix or deploy it independently.
 
 ---
 
-## Fork & Customize in 60 Seconds
+## Quick Start (Fork & Deploy)
 
-1. **Fork** [sagarithm/Creativie](https://github.com/sagarithm/Creativie) (or click **Use this template**).
-2. In your fork, open **Settings → Pages** and set **Source** to `Deploy from a branch` → `main` / `/ (root)`.
-3. Pick any project folder (e.g. `herascii/`), replace the images/text in `assets/` or `index.html`, and push.
-4. Your live page is automatically published at:
-   `https://<your-username>.github.io/Creativie/<project-folder>/`
+1. **Fork** [sagarithm/creativie](https://github.com/sagarithm/creativie).
+2. In your fork, go to **Settings → Pages** and set **Source** to `Deploy from a branch` → `main` / `/ (root)`.
+3. Customize any project folder (for example, swap the images in `herascii/assets/`) and push.
+4. Your site will be live at `https://<your-username>.github.io/creativie/`.
 
 ---
 
 ## Repository Structure
 
 ```text
-Creativie/
-├── .nojekyll                      # Serves all static folders directly on GitHub Pages
+creativie/
+├── .nojekyll                      # Disables Jekyll so all static folders are served directly
 ├── .gitignore
-├── index.html                     # Sagarithm Creativie showcase landing page
+├── index.html                     # Showcase landing page
 ├── README.md
 ├── LICENSE                        # MIT License
-├── CONTRIBUTING.md                # Guidelines for adding or remixing pages
-├── SECURITY.md                    # Asset privacy & reporting policy
+├── CONTRIBUTING.md                # Contribution & PR workflow
+├── SECURITY.md                    # Security & asset privacy policy
 ├── .github/
 │   └── ISSUE_TEMPLATE/
 │       ├── new-page-idea.md
@@ -60,12 +58,12 @@ Creativie/
 
 ---
 
-## Topics / Keywords
+## Contributing
 
-`creativie` `sagarithm` `creative-coding` `github-pages` `generative-art` `ascii-art` `html5-canvas` `interactive-web` `event-pages` `vanilla-javascript` `web-templates` `open-source`
+Contributions are welcome — whether you want to submit a new creative/event web page, fix a bug, improve mobile responsiveness, or enhance documentation. See [CONTRIBUTING.md](CONTRIBUTING.md) to get started.
 
 ---
 
 ## License
 
-Released under the [MIT License](LICENSE) by **Sagarithm**. Feel free to fork, remix, and deploy.
+Released under the [MIT License](LICENSE).

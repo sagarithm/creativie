@@ -1,6 +1,14 @@
-# Security & Privacy Policy
+# Security Policy
 
-All pages in **Creativie by Sagarithm** are static client-side HTML/CSS/JS pages with no backend or data collection.
+## Scope
 
-- **Personal Assets**: If you fork a template containing personal photos or messages, replace the files in `assets/` before publishing your fork.
-- **Reporting Issues**: Please open an issue in [sagarithm/Creativie](https://github.com/sagarithm/Creativie/issues) if you spot a security or privacy concern.
+**Creativie** consists of static, client-side HTML, CSS, and JavaScript pages with no backend services or user data collection.
+
+## Contributor & Fork Guidelines
+
+- **No Secrets**: Never commit API keys, tokens, or credentials.
+- **Personal Assets**: If you fork a template that includes sample photos or messages, replace the files in `assets/` before publishing your fork.
+
+## Reporting a Vulnerability
+
+If you discover a security issue (such as an XSS vector or unsafe third-party script), please open an issue in [sagarithm/creativie](https://github.com/sagarithm/creativie/issues) with reproduction steps.

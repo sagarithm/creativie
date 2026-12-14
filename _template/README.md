@@ -1,6 +1,6 @@
-# Page Template
+# Page Template — Creativie by Sagarithm
 
-Starter boilerplate for adding a new self-contained page to **Creativix**.
+Starter boilerplate for adding a new self-contained page to **Creativie**.
 
 1. Copy `_template/` to `<your-page-name>/`.
 2. Build your page using relative asset paths (`assets/...`).

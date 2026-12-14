@@ -1,6 +1,6 @@
 # Contributing to Creativie
 
-Thank you for your interest in contributing to **Creativie**! Contributions of all kinds are welcome — from submitting new creative or event-based web pages to fixing bugs, improving accessibility, and refining documentation.
+Contributions of all kinds are welcome — from new interactive web pages, landing concepts, and event templates to bug fixes, accessibility polish, and documentation improvements.
 
 ---
 

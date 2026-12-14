@@ -1,6 +1,6 @@
 # Creativie
 
-An open-source collection of handcrafted, interactive, and event-based web pages built with vanilla HTML, CSS, and JavaScript — zero build step, fork-ready, and deployable on GitHub Pages.
+An open-source archive of handcrafted web pages across all styles — interactive code art, event invites, micro-experiences, landing concepts, and creative experiments. Every project lives in its own self-contained folder with zero build steps: open it locally, remix it, or host it straight on GitHub Pages.
 
 - **Live Showcase:** [https://sagarithm.github.io/creativie/](https://sagarithm.github.io/creativie/)
 - **Repository:** [https://github.com/sagarithm/creativie](https://github.com/sagarithm/creativie)
@@ -9,18 +9,18 @@ An open-source collection of handcrafted, interactive, and event-based web pages
 
 ## Pages
 
-| Project | Category | Live Demo | Source |
-| :--- | :--- | :--- | :--- |
-| **HERASCII** | Generative Code-Rain Portrait | [Live Demo](https://sagarithm.github.io/creativie/herascii/) | [herascii/](herascii/) |
-| **Wedding Invite** | Interactive Event Invitation | [Live Demo](https://sagarithm.github.io/creativie/weddinginvite/) | [weddinginvite/](weddinginvite/) |
+| Project | Category | Description | Live Demo | Source |
+| :--- | :--- | :--- | :--- | :--- |
+| **HERASCII** | Generative Art | Portraits compiled character-by-character from live JavaScript with 5× code zoom and red matrix mode. | [Live Demo](https://sagarithm.github.io/creativie/herascii/) | [herascii/](herascii/) |
+| **Wedding Invite** | Event & Celebration | Royal digital wedding invitation with animated palace gate reveal, score, ceremony timeline, and venue guide. | [Live Demo](https://sagarithm.github.io/creativie/weddinginvite/) | [weddinginvite/](weddinginvite/) |
 
 ---
 
 ## Features
 
-- **Zero Build Step**: Pure HTML5, CSS3, and vanilla JavaScript.
-- **Works Offline & Online**: Runs both directly from disk (`file://`) and on GitHub Pages (`https://`).
-- **Self-Contained & Fork-Ready**: Each project lives in its own folder with relative asset paths so anyone can remix or deploy it independently.
+- **Zero Build Step**: Pure HTML5, CSS3, and vanilla JavaScript — no bundlers or frameworks required.
+- **Works Offline & Online**: Runs directly from disk (`file://`) as well as on GitHub Pages (`https://`).
+- **Self-Contained & Fork-Ready**: Every project uses relative paths inside its own folder so anyone can remix or deploy it independently.
 
 ---
 
@@ -28,7 +28,7 @@ An open-source collection of handcrafted, interactive, and event-based web pages
 
 1. **Fork** [sagarithm/creativie](https://github.com/sagarithm/creativie).
 2. In your fork, go to **Settings → Pages** and set **Source** to `Deploy from a branch` → `main` / `/ (root)`.
-3. Customize any project folder (for example, swap the images in `herascii/assets/`) and push.
+3. Customize any project folder (or add a new one from `_template/`) and push.
 4. Your site will be live at `https://<your-username>.github.io/creativie/`.
 
 ---
@@ -67,7 +67,7 @@ creativie/
 
 ## Contributing
 
-Contributions are welcome — whether you want to submit a new creative/event web page, fix a bug, improve mobile responsiveness, or enhance documentation. See [CONTRIBUTING.md](CONTRIBUTING.md) to get started.
+Contributions of all kinds are welcome — from new interactive web pages, landing concepts, and event templates to bug fixes, accessibility polish, and documentation improvements. See [CONTRIBUTING.md](CONTRIBUTING.md) to get started.
 
 ---
 

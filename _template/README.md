@@ -1,6 +1,6 @@
 # Page Template
 
-Starter boilerplate for adding a new self-contained page to **Creativie**.
+Starter boilerplate for adding any new self-contained web page to **Creativie** — code art, event invites, micro-experiences, or creative experiments.
 
 ## Usage
 
